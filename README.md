@@ -136,6 +136,3 @@ Contributions are welcome! Open an issue or submit a pull request. Please follow
 
 This project is licensed under the terms in the repository `LICENSE` file.
 
----
-
-If you'd like, I can also add an example project that shows how to apply the plugin and demonstrates the bump workflow. ✅
