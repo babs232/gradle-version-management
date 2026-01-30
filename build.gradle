@@ -2,6 +2,7 @@ plugins {
     id 'groovy'
     id 'java-gradle-plugin'
     id 'maven-publish'
+    id 'com.gradle.plugin-publish' version '2.0.0'
 }
 
 group = 'io.stratum'
@@ -30,9 +31,14 @@ dependencies {
 
 gradlePlugin {
     plugins {
-        versioning {
-            id = "io.stratum.versioning"
-            implementationClass = "io.stratum.versioning.VersioningPlugin"
+        website = 'https://github.com/babs232/gradle-version-management' 
+        vcsUrl = 'https://github.com/babs232/gradle-version-management.git'
+        register('versioningPlugin') { 
+            id = 'io.stratum.versioning' 
+            displayName = 'Gradle Version Management Plugin' 
+            description = 'A Gradle plugin for versioning, git metadata injection, and JAR/BootJar customization.' 
+            tags.set(['versioning', 'version-management', 'gradle-plugin', 'git', 'jar', 'bootjar', 'spring-boot']) 
+            implementationClass = 'io.stratum.versioning.VersioningPlugin'
         }
     }
 }
@@ -42,4 +48,5 @@ publishing {
         mavenLocal()
     }
 }
+
 
