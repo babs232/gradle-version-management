@@ -1,0 +1,7 @@
+.gradle/
+build/
+*.war
+*.zip
+*.tar.gz
+.DS_Store
+bin/

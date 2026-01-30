@@ -1,0 +1,45 @@
+plugins {
+    id 'groovy'
+    id 'java-gradle-plugin'
+    id 'maven-publish'
+}
+
+group = 'io.stratum'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation gradleApi()     
+    implementation localGroovy()
+
+    compileOnly "org.springframework.boot:spring-boot-gradle-plugin:3.3.4"
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+
+
+gradlePlugin {
+    plugins {
+        versioning {
+            id = "io.stratum.versioning"
+            implementationClass = "io.stratum.versioning.VersioningPlugin"
+        }
+    }
+}
+
+publishing {
+    repositories {
+        mavenLocal()
+    }
+}
+
